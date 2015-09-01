@@ -2,17 +2,17 @@ This was an exam question  I prepared for the EdX course Analyst's Edge which I 
 The dataset for this project included monthly economic and political data dating back to the mid-1960's. In this analysis, the dependent variable will be the binary outcome variable RaisedFedFunds, which takes value 1 if the federal funds rate was increased that month and 0 if it was lowered or stayed the same.
 
 Here is a list of the independent variables considered for each month: 
-•	Date: The date the change was announced.
-•	Chairman: The name of the Federal Reserve Chairman at the time the change was announced.
-•	PreviousRate: The federal funds rate in the prior month.
-•	Streak: The current streak of raising or not raising the rate, e.g. +8 indicates the rate has been increased 8 months in a row, whereas -3 indicates the rate has been lowered or stayed the same for 3 months in a row.
-•	GDP: The U.S. Gross Domestic Product, in Billions of Chained 2009 US Dollars.
-•	Unemployment: The unemployment rate in the U.S.
-•	CPI: The Consumer Price Index, an indicator of inflation, in 
-•	HomeownershipRate: The rate of homeownership in the u.S.
-•	DebtAsPctGDP: The U.S. national debt as a percentage of GDP
-•	DemocraticPres: Whether the sitting U.S. President is a Democrat (DemocraticPres=1) or a Republican (DemocraticPres=0)
-•	MonthsUntilElection: The number of remaining months until the next U.S. presidential election.
+* Date: The date the change was announced.
+* Chairman: The name of the Federal Reserve Chairman at the time the change was announced.
+* PreviousRate: The federal funds rate in the prior month.
+* Streak: The current streak of raising or not raising the rate, e.g. +8 indicates the rate has been increased 8 months in a row, whereas -3 indicates the rate has been lowered or stayed the same for 3 months in a row.
+* GDP: The U.S. Gross Domestic Product, in Billions of Chained 2009 US Dollars.
+* Unemployment: The unemployment rate in the U.S.
+* CPI: The Consumer Price Index, an indicator of inflation, in 
+* HomeownershipRate: The rate of homeownership in the u.S.
+* DebtAsPctGDP: The U.S. national debt as a percentage of GDP
+* DemocraticPres: Whether the sitting U.S. President is a Democrat (DemocraticPres=1) or a Republican (DemocraticPres=0)
+* MonthsUntilElection: The number of remaining months until the next U.S. presidential election.
 
 ##Approaches: 
 
