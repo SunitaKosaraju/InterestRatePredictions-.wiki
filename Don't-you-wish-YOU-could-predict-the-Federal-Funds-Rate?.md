@@ -56,15 +56,11 @@ Based on this initial model, I see that only "Streak" which refers to the number
 > HomeownershipRate   -0.136451   0.076872  -1.775   0.0759 .  
 > DemocraticPres       0.347829   0.233200   1.492   0.1358    
 > MonthsUntilElection -0.006931   0.007678  -0.903   0.3666    
-> ---
 > Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
 > (Dispersion parameter for binomial family taken to be 1)
-
->     Null deviance: 568.37  on 409  degrees of freedom
+> Null deviance: 568.37  on 409  degrees of freedom
 > Residual deviance: 492.69  on 403  degrees of freedom
 > AIC: 506.69
-
 > Number of Fisher Scoring iterations: 4
 
 Nevertheless, I want to check the accuracy of this model.  So, I use the predict function in order to create predictions on the test set. Then, using a probability threshold of 0.5, I create a confusion matrix for the test set. 
