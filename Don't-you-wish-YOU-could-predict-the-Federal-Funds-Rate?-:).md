@@ -1,3 +1,5 @@
+As a former World Banker, the fluctuations in the federal interest rate are always of interest to me.  So I was pleased to bring analytics to this problem.
+
 This was an exam question  I prepared for the EdX course Analyst's Edge which I worked on this summer.  In this project, I used R in order to predict whether the Federal Reserve would raise interest rates in a given month.  
 The dataset for this project included monthly economic and political data dating back to the mid-1960's. In this analysis, the dependent variable will be the binary outcome variable RaisedFedFunds, which takes value 1 if the federal funds rate was increased that month and 0 if it was lowered or stayed the same.
 
