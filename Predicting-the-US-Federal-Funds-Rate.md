@@ -17,6 +17,7 @@ Here is a list of the independent variables considered for each month:
 •	MonthsUntilElection: The number of remaining months until the next U.S. presidential election.
 
 ##Approaches: 
+
 This is a classification problem- with two possible classes 1 or 0.  As such, I will test both logistic regression and CART model in order to predict whether interest rates will be raised or not.
 Exploring, preparing and splitting the data
 After some initial exploration (I looked for missing values, and the distribution of various values).  Now it is time to set the baseline model for accuracy.  I ran the following code: 
@@ -40,34 +41,34 @@ Based on this initial model, I see that only "Streak" which refers to the number
 > logmodel1<-glm(RaisedFedFunds~PreviousRate+Streak+Unemployment+HomeownershipRate+DemocraticPres+MonthsUntilElection, data=train,family="binomial")
 > summary(logmodel1)
 
-Call:
-glm(formula = RaisedFedFunds ~ PreviousRate + Streak + Unemployment + 
+> Call: glm(formula = RaisedFedFunds ~ PreviousRate + Streak + Unemployment + 
     HomeownershipRate + DemocraticPres + MonthsUntilElection, 
     family = "binomial", data = train)
 
-Deviance Residuals: 
-    Min       1Q   Median       3Q      Max  
--2.8177  -1.0121   0.2301   1.0491   2.5297  
+> Deviance Residuals:     
+> Min       1Q   Median       3Q      Max  
+> -2.8177  -1.0121   0.2301   1.0491   2.5297  
 
-Coefficients:
-                     Estimate Std. Error z value Pr(>|z|)    
-(Intercept)          9.121012   5.155774   1.769   0.0769 .  
-PreviousRate        -0.003427   0.032350  -0.106   0.9156    
-Streak               0.157658   0.025147   6.270 3.62e-10 ***
-Unemployment        -0.047449   0.065438  -0.725   0.4684    
-HomeownershipRate   -0.136451   0.076872  -1.775   0.0759 .  
-DemocraticPres       0.347829   0.233200   1.492   0.1358    
-MonthsUntilElection -0.006931   0.007678  -0.903   0.3666    
----
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+> Coefficients:
+>                      Estimate Std. Error z value Pr(>|z|)    
+> (Intercept)          9.121012   5.155774   1.769   0.0769 .  
+> PreviousRate        -0.003427   0.032350  -0.106   0.9156    
+> Streak               0.157658   0.025147   6.270 3.62e-10 ***
+> Unemployment        -0.047449   0.065438  -0.725   0.4684    
+> HomeownershipRate   -0.136451   0.076872  -1.775   0.0759 .  
+> DemocraticPres       0.347829   0.233200   1.492   0.1358    
+> MonthsUntilElection -0.006931   0.007678  -0.903   0.3666    
+> ---
+> Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
-(Dispersion parameter for binomial family taken to be 1)
+> (Dispersion parameter for binomial family taken to be 1)
 
-    Null deviance: 568.37  on 409  degrees of freedom
-Residual deviance: 492.69  on 403  degrees of freedom
-AIC: 506.69
+>     Null deviance: 568.37  on 409  degrees of freedom
+> Residual deviance: 492.69  on 403  degrees of freedom
+> AIC: 506.69
 
-Number of Fisher Scoring iterations: 4
+> Number of Fisher Scoring iterations: 4
+
 Nevertheless, I want to check the accuracy of this model.  So, I use the predict function in order to create predictions on the test set. Then, using a probability threshold of 0.5, I create a confusion matrix for the test set. 
 > predicttrain = predict(logmodel1, newdata=train)
 > 
@@ -78,6 +79,7 @@ Nevertheless, I want to check the accuracy of this model.  So, I use the predict
     FALSE TRUE
   0    60   27
   1    31   57
+
 Looking diagonally at the true positives and the true negatives (60 + 57) I see that the model will predict the accurate outcome, 67% of the time.  Not bad compared to the baseline of 50%.
 Next, I will assess the validity of the model using the Area under the Curve (AUC).  The AUC is the proportion of time the model can differentiate between a randomly selected true positive and true negative. A higher area under the curve is better (means you are capturing more TPs for the same level of FPs -- see the ROC curve below.)  It is better than a simple accuracy calculation done using the confusion matrix because it accounts for probability estimation at any given threshold.  A higher AUC is always better.  
 In this case, the AUC is 0.70.
@@ -89,7 +91,6 @@ Next I will try the CART model to see if it can better predict outcomes than the
 I will use 10-fold cross validation in this example, in order to identify the best cp value for the CART model.  The CP value is like AIC in regression.  It is a complexity indicator.  I measures the trade-off between model complexity and accuracy on the training set.  A smaller cp leads to a bigger tree which runs the risk of overfitting the data.  
 
 I run the following commands in order to obtain the ideal cp value for this CART model.  It is cp=0.16
-> #CART model
 > set.seed(201)
 > 
 > numFolds = trainControl(method = "cv", number=10)
